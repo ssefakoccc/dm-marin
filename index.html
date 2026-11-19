@@ -132,20 +132,20 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 </script>
 </head>
 <body>
-<a class="skip" href="#icerik" data-i18n="skip_link">İçeriğe geç</a>
+<a class="skip" href="#icerik" title="Doğrudan ana içeriğe atla" data-i18n="skip_link">İçeriğe geç</a>
 <header class="header" id="anasayfa">
   <div class="container header-in">
-    <a class="logo" href="#anasayfa" aria-label="DM MARİN ana sayfa">
+    <a class="logo" href="#anasayfa" title="DM MARİN Mobil Marin Servis Ana Sayfa" aria-label="DM MARİN ana sayfa">
       <img src="assets/dm-marin-logo-v2.webp" alt="DM MARİN Profesyonel Marin Teknik Çözümleri" width="544" height="190" decoding="async">
     </a>
     <button class="menu" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="Ana menü">
-      <a href="#hizmetler" data-i18n="nav_services">Hizmetler</a>
-      <a href="#teknik" data-i18n="nav_tech">Teknik Yaklaşım</a>
-      <a href="#calismalar" data-i18n="nav_works">Çalışmalarımız</a>
-      <a href="#surec" data-i18n="nav_process">Servis Süreci</a>
-      <a href="#markalar" data-i18n="nav_brands">Markalar</a>
-      <a href="#randevu" data-i18n="nav_contact">İletişim</a>
+      <a href="#hizmetler" title="Tekne Motoru ve Jeneratör Bakım Hizmetleri" data-i18n="nav_services">Hizmetler</a>
+      <a href="#teknik" title="DM MARİN Cihazlı Teşhis ve Teknik Yaklaşım" data-i18n="nav_tech">Teknik Yaklaşım</a>
+      <a href="#calismalar" title="Marinada Yerinde Yapılan Servis ve Bakım Çalışmalarımız" data-i18n="nav_works">Çalışmalarımız</a>
+      <a href="#surec" title="4 Adımda Mobil Marin Servis Süreci" data-i18n="nav_process">Servis Süreci</a>
+      <a href="#markalar" title="Bakım Yaptığımız Marin Motor ve Jeneratör Markaları" data-i18n="nav_brands">Markalar</a>
+      <a href="#randevu" title="DM MARİN İletişim ve Servis Randevu Formu" data-i18n="nav_contact">İletişim</a>
       <div class="lang-switch lang-switch-mobile">
         <button type="button" class="lang-btn active" data-lang="tr">TR</button>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -155,7 +155,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       <button type="button" class="lang-btn active" data-lang="tr">TR</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
     </div>
-    <a class="header-cta" href="#randevu" data-i18n="header_cta">Servis Talebi →</a>
+    <a class="header-cta" href="#randevu" title="Tekneniz İçin Yerinde Servis Randevusu Oluşturun" data-i18n="header_cta">Servis Talebi →</a>
   </div>
 </header>
 <main id="icerik">
@@ -163,11 +163,11 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="container hero-in">
     <div class="hero-copy">
-      <h1 id="hero-title" data-i18n="hero_title">Denizde kalmayın.<span>Biz yola çıkarız.</span></h1>
+      <h1 id="hero-title" data-i18n="hero_title"><span class="hero-kicker" style="display:block;font-size:clamp(14px,1.6vw,19px);font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Mobil Marin Servis · Tekne Motoru & Jeneratör Bakımı</span>Denizde kalmayın.<span>Biz yola çıkarız.</span></h1>
       <p id="hero-p" data-i18n="hero_desc">Tüm Türkiye mobil marin servis ekibimizle motor ve mekanik bakım, marin jeneratör arıza tespiti, cihazlı hata tespiti ve periyodik tekne bakımı ihtiyaçlarınızda teknenizin yanındayız.</p>
       <div class="actions">
-        <a class="btn primary" href="tel:+905437240992">☎ +90 543 724 09 92</a>
-        <a class="btn ghost" id="hero-wa-btn" href="https://wa.me/905437240992?text=Merhaba%20DM%20MAR%C4%B0N%2C%20servis%20talebi%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener" data-i18n="hero_wa_btn">WhatsApp’tan Yaz →</a>
+        <a class="btn primary" href="tel:+905437240992" title="7/24 Acil Mobil Marin Servis Hattını Ara: +90 543 724 09 92" aria-label="Telefonla hemen ara: +90 543 724 09 92">☎ +90 543 724 09 92</a>
+        <a class="btn ghost" id="hero-wa-btn" href="https://wa.me/905437240992?text=Merhaba%20DM%20MAR%C4%B0N%2C%20servis%20talebi%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener" title="WhatsApp Üzerinden Hızlı Servis Talebi İlet" aria-label="WhatsApp üzerinden mesaj gönder" data-i18n="hero_wa_btn">WhatsApp’tan Yaz →</a>
       </div>
     </div>
   </div>
@@ -201,7 +201,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
           <li data-i18n="repair_p2">Marin jeneratör bakım ve onarım</li>
           <li data-i18n="repair_p3">Cihazlı arıza tespiti</li>
         </ul>
-        <a class="btn primary" href="#randevu" data-i18n="repair_btn">Tamir talebi oluştur →</a>
+        <a class="btn primary" href="#randevu" title="Tekne Motoru ve Mekanik Sistem Tamir Talebi Oluştur" data-i18n="repair_btn">Tamir talebi oluştur →</a>
       </div>
     </div>
   </div>
@@ -256,7 +256,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       <p class="label" data-i18n="diag_lbl">Cihazlı arıza tespiti & teknik analiz</p>
       <h2 class="title" data-i18n="diag_title">Arızayı tahmin etmiyoruz, ölçüyoruz.</h2>
       <p data-i18n="diag_desc">Modern test ekipmanları ve saha deneyimimizle motor, jeneratör, elektrik ve elektronik sistemlerde sorunun kaynağını belirliyor; gereksiz parça değişiminin önüne geçerek kalıcı çözüm planlıyoruz.</p>
-      <a class="btn ghost" href="#randevu" data-i18n="diag_btn">Teknik destek isteyin →</a>
+      <a class="btn ghost" href="#randevu" title="Marin Jeneratör ve Elektrik Teşhisi İçin Teknik Destek İsteyin" data-i18n="diag_btn">Teknik destek isteyin →</a>
     </div>
     <div class="diagnostics-media">
       <img src="assets/dm-marin-ariza-tespit.webp" alt="Yat makine dairesinde dijital teşhis tableti ile marin motor ve ECU arıza tespiti" width="1920" height="1080" loading="lazy" decoding="async">
@@ -277,7 +277,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
           <span class="field-badge" data-i18n="fc1_badge">01 · Marina & Rıhtım</span>
           <h3 data-i18n="fc1_title">Mobil Müdahale ve Hızlı İntikal</h3>
           <p data-i18n="fc1_desc">Kalamış, Fenerbahçe, Ataköy ve West İstanbul Marina başta olmak üzere teknenizin bağlı olduğu pontona tam donanımlı araçlarımızla geliyoruz.</p>
-          <div class="field-links"><a class="field-link" href="kalamis-fenerbahce-marin-servis.html" data-i18n="fc1_link">Bölge Bilgisi →</a><a class="field-btn" href="#randevu" data-i18n="fc1_btn">Servis Çağır</a></div>
+          <div class="field-links"><a class="field-link" href="kalamis-fenerbahce-marin-servis.html" title="Kalamış ve Fenerbahçe Marinaları Yerinde Mobil Marin Servis Bilgisi" data-i18n="fc1_link">Bölge Bilgisi →</a><a class="field-btn" href="#randevu" title="Kalamış ve Fenerbahçe İçin Yerinde Servis Çağır" data-i18n="fc1_btn">Servis Çağır</a></div>
         </div>
       </article>
       <article class="field-card">
@@ -286,7 +286,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
           <span class="field-badge" data-i18n="fc2_badge">02 · Makine Dairesi</span>
           <h3 data-i18n="fc2_title">Motor ve Mekanik Sistem Bakımı</h3>
           <p data-i18n="fc2_desc">Tuzla, Pendik Marintürk ve Marmara marinalarında ana makine, şanzıman, soğutma devreleri ve filtre değişimlerini orijinal standartlarda yürütüyoruz.</p>
-          <div class="field-links"><a class="field-link" href="motor-mekanik-bakim.html" data-i18n="fc2_link">Mekanik Detay →</a><a class="field-btn" href="#randevu" data-i18n="fc2_btn">Randevu Al</a></div>
+          <div class="field-links"><a class="field-link" href="motor-mekanik-bakim.html" title="Tekne Motoru ve Mekanik Sistem Bakım Hizmeti Detayları" data-i18n="fc2_link">Mekanik Detay →</a><a class="field-btn" href="#randevu" title="Motor ve Mekanik Sistem Bakımı İçin Randevu Al" data-i18n="fc2_btn">Randevu Al</a></div>
         </div>
       </article>
       <article class="field-card">
@@ -295,7 +295,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
           <span class="field-badge" data-i18n="fc3_badge">03 · Enerji & Teşhis</span>
           <h3 data-i18n="fc3_title">Jeneratör ve Elektrik Teşhisi</h3>
           <p data-i18n="fc3_desc">Kohler, Cummins Onan, alternatör ve akü gruplarında dijital ölçüm cihazlarıyla yük testi, voltaj regülasyonu ve arıza tespiti sağlıyoruz.</p>
-          <div class="field-links"><a class="field-link" href="marin-jenerator-servisi.html" data-i18n="fc3_link">Jeneratör Servisi →</a><a class="field-btn" href="#randevu" data-i18n="fc3_btn">Test Talep Et</a></div>
+          <div class="field-links"><a class="field-link" href="marin-jenerator-servisi.html" title="Marin Jeneratör Arıza Tespiti, Bakım ve Elektrik Servisi" data-i18n="fc3_link">Jeneratör Servisi →</a><a class="field-btn" href="#randevu" title="Marin Jeneratör ve Elektrik Sistemi İçin Yük Testi Talep Et" data-i18n="fc3_btn">Test Talep Et</a></div>
         </div>
       </article>
       <article class="field-card">
@@ -304,7 +304,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
           <span class="field-badge" data-i18n="fc4_badge">04 · Rapor & Seyir</span>
           <h3 data-i18n="fc4_title">Kontrol, Raporlama ve Güvenli Teslimat</h3>
           <p data-i18n="fc4_desc">Tamamlanan her müdahale sonrası deniz testi, basılı/dijital servis formu ve parça dökümü ile teknenizi güvenle seyre hazır teslim ediyoruz.</p>
-          <div class="field-links"><a class="field-link" href="tekne-periyodik-bakim.html" data-i18n="fc4_link">Bakım Rehberi →</a><a class="field-btn" href="#randevu" data-i18n="fc4_btn">Servis Formu Al</a></div>
+          <div class="field-links"><a class="field-link" href="tekne-periyodik-bakim.html" title="Tekne Motoru ve Jeneratör Periyodik Bakım Kılavuzu" data-i18n="fc4_link">Bakım Rehberi →</a><a class="field-btn" href="#randevu" title="Yapılan Bakım Sonrası Resmi Teknik Servis Formu Talep Edin" data-i18n="fc4_btn">Servis Formu Al</a></div>
         </div>
       </article>
     </div>
@@ -340,8 +340,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       <h2 class="title" data-i18n="req_title">Tekneniz için hızlıca iletişime geçelim.</h2>
       <p data-i18n="req_desc">Bilgilerinizi doldurun; talebiniz doğrudan servis sistemimize kaydedilir. Dilerseniz talebinizi WhatsApp üzerinden de iletebilirsiniz.</p>
       <div class="contact-lines">
-        <a class="contact-line" href="tel:+905437240992"><span>☎</span><div><small data-i18n="c_phone_lbl">Telefon & acil servis</small><b id="contact-phone">+90 543 724 09 92</b></div></a>
-        <a class="contact-line" href="mailto:dmmarin46@gmail.com"><span>✉</span><div><small data-i18n="c_email_lbl">E-posta</small><b id="contact-email">dmmarin46@gmail.com</b></div></a>
+        <a class="contact-line" href="tel:+905437240992" title="DM MARİN 7/24 Acil Servis Telefon Hattı: +90 543 724 09 92" aria-label="7/24 Acil servis hattını ara"><span>☎</span><div><small data-i18n="c_phone_lbl">Telefon & acil servis</small><b id="contact-phone">+90 543 724 09 92</b></div></a>
+        <!--email_off--><a class="contact-line" href="mailto:dmmarin46@gmail.com" title="DM MARİN Resmi E-posta Adresi: dmmarin46@gmail.com" aria-label="E-posta gönder: dmmarin46@gmail.com"><span>✉</span><div><small data-i18n="c_email_lbl">E-posta</small><b id="contact-email">dmmarin46@gmail.com</b></div></a><!--/email_off-->
         <div class="contact-line"><span>⌖</span><div><small data-i18n="c_region_lbl">Hizmet Bölgesi</small><b id="contact-region" data-i18n="fact_region_val">Tüm Türkiye</b></div></div>
       </div>
     </div>
@@ -369,7 +369,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       <div id="form-feedback" class="full" style="display:none;padding:14px 16px;border-radius:12px;font-size:14px;font-weight:700"></div>
       <button class="btn full" id="submit-btn" type="submit">Servis Talebini İlet →</button>
       <div id="wa-optional-wrap" class="full" style="display:none;text-align:center;margin-top:8px">
-        <a id="wa-optional-link" class="btn ghost full" style="border:1px solid #1fc86a;color:#0b8841;background:#f0fdf4" target="_blank" rel="noopener">💬 WhatsApp’tan da Bilgi Gönder</a>
+        <a id="wa-optional-link" href="https://wa.me/905437240992?text=Merhaba%20DM%20MAR%C4%B0N%2C%20servis%20talebi%20olu%C5%9Fturmak%20istiyorum." title="Servis talebinizi WhatsApp üzerinden anında iletin" aria-label="WhatsApp üzerinden bilgi gönder" class="btn ghost full" style="border:1px solid #1fc86a;color:#0b8841;background:#f0fdf4" target="_blank" rel="noopener">💬 WhatsApp’tan da Bilgi Gönder</a>
       </div>
     </form>
   </div>
@@ -391,12 +391,12 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     </div>
   </div>
 </section>
-<section class="seo-depth" aria-labelledby="models-title"><div class="container"><p class="label" data-i18n="models_lbl">Motor ve jeneratör uzmanlığı</p><h2 class="title" id="models-title" data-i18n="models_title">Sık karşılaştığımız ürün aileleri</h2><div class="model-grid"><a href="volvo-penta-d4-d6-ozel-servis.html"><article class="model-card"><h3 data-i18n="m1_t">Volvo Penta D4/D6 →</h3><p data-i18n="m1_d">D4 ve D6 motor ailelerinde periyodik bakım, arıza tespiti ve mekanik onarım.</p></article></a><a href="yanmar-4jh-6ly-ozel-servis.html"><article class="model-card"><h3 data-i18n="m2_t">Yanmar 4JH/6LY →</h3><p data-i18n="m2_d">4JH ve 6LY motor ailelerinde bakım, soğutma temizliği ve teknik kontrol.</p></article></a><a href="kohler-marin-jenerator-servisi.html"><article class="model-card"><h3 data-i18n="m3_t">Kohler Jeneratör →</h3><p data-i18n="m3_d">Marin jeneratörlerde arıza teşhisi, voltaj-frekans ayarı ve soğutma bakımı.</p></article></a><a href="cummins-onan-jenerator-servisi.html"><article class="model-card"><h3 data-i18n="m4_t">Cummins Onan →</h3><p data-i18n="m4_d">Onan marin dizel jeneratörlerinde kontrol paneli teşhisi ve mekanik servis.</p></article></a><a href="man-marine-v8-v12-ozel-servis.html"><article class="model-card"><h3 data-i18n="m5_t">MAN Marine V8/V12 →</h3><p data-i18n="m5_d">V8 ve V12 deniz motorlarında bakım, yakıt-soğutma kontrolü ve arıza tespiti.</p></article></a><a href="mtu-series-2000-ozel-servis.html"><article class="model-card"><h3 data-i18n="m6_t">MTU Series 2000 →</h3><p data-i18n="m6_d">Series 2000 deniz motorlarında servis ihtiyacının teknik değerlendirmesi.</p></article></a><a href="cat-marine-ozel-servis.html"><article class="model-card"><h3 data-i18n="m7_t">CAT Marine →</h3><p data-i18n="m7_d">CAT marin motorlarında bakım, teşhis ve uygun parça planlaması.</p></article></a><a href="kohler-onan-marin-jenerator-servisi.html"><article class="model-card"><h3 data-i18n="m8_t">Kohler & Onan Servisi →</h3><p data-i18n="m8_d">Marin jeneratör sistemlerinde bakım, yük testi ve elektriksel arıza tespiti.</p></article></a></div><p class="seo-note" data-i18n="models_note">Model kapsamı motor seri numarası ve teknik özelliklere göre teyit edilir. DM MARİN bağımsız özel servistir; adı geçen markaların yetkili servisi değildir.</p></div></section>
-<section class="seo-depth" aria-labelledby="locations-title"><div class="container"><p class="label" data-i18n="locs_lbl">Mobil servis bölgesi</p><h2 class="title" id="locations-title" data-i18n="locs_title">Türkiye geneli ve marinalara yerinde destek</h2><div class="location-grid"><a href="kalamis-volvo-penta-servis.html"><article class="location-card"><h3 data-i18n="loc1_t">Kalamış Volvo Penta →</h3><p data-i18n="loc1_d">Setur Kalamış ve Fenerbahçe marinalarında pontonda motor arıza ve periyodik bakım.</p></article></a><a href="tuzla-marin-jenerator-tamiri.html"><article class="location-card"><h3 data-i18n="loc2_t">Tuzla Jeneratör Tamiri →</h3><p data-i18n="loc2_d">Viaport Marina Tuzla ve tersaneler bölgesinde teknede marin jeneratör onarımı.</p></article></a><a href="pendik-marinturk-mobil-marin-servis.html"><article class="location-card"><h3 data-i18n="loc3_t">Pendik Marintürk Servis →</h3><p data-i18n="loc3_d">Marintürk İstanbul City Port marinasında tekne başında mobil mekanik destek.</p></article></a><a href="atakoy-tekne-motoru-acil-servis.html"><article class="location-card"><h3 data-i18n="loc4_t">Ataköy Acil Motor Servis →</h3><p data-i18n="loc4_d">Ataköy Marina ve çevresinde beklenmeyen arızalar için 7/24 mobil müdahale hattı.</p></article></a><a href="kalamis-fenerbahce-marin-servis.html"><article class="location-card"><h3 data-i18n="loc5_t">Kalamış & Anadolu Yakası →</h3><p data-i18n="loc5_d">Kalamış, Fenerbahçe ve Kadıköy rıhtımlarında planlı ve acil mobil servis.</p></article></a><a href="atakoy-west-istanbul-marina-servis.html"><article class="location-card"><h3 data-i18n="loc6_t">Ataköy & West İstanbul →</h3><p data-i18n="loc6_d">Ataköy Marina ile West İstanbul Marina (Beylikdüzü) teknelerine mobil destek.</p></article></a><a href="tuzla-pendik-marinturk-marin-servis.html"><article class="location-card"><h3 data-i18n="loc7_t">Tuzla & Pendik Bölgesi →</h3><p data-i18n="loc7_d">Viaport Marina Tuzla, Pendik Marintürk ve çevre tersane bölgelerine teknik servis.</p></article></a></div><p class="seo-note" data-i18n="locs_note">Saha yönlendirmesi konum, arıza türü, ekip ve ulaşım uygunluğuna göre planlanır.</p></div></section>
-<section class="brands" aria-labelledby="service-pages-title"><div class="container"><p class="label" data-i18n="guide_lbl">Detaylı servis rehberi</p><h2 class="title" id="service-pages-title" data-i18n="guide_title">İhtiyacınıza uygun hizmeti inceleyin</h2><div class="brand-list"><a href="motor-mekanik-bakim.html"><span data-i18n="guide1_t">Motor & mekanik bakım →</span></a><a href="marin-jenerator-servisi.html"><span data-i18n="guide2_t">Marin jeneratör servisi →</span></a><a href="acil-mobil-marin-servis.html"><span data-i18n="guide3_t">7/24 mobil marin servis →</span></a><a href="marin-elektrik-elektronik.html"><span data-i18n="guide4_t">Elektrik & elektronik →</span></a><a href="marin-yedek-parca.html"><span data-i18n="guide5_t">Marin yedek parça →</span></a><a href="tekne-periyodik-bakim.html"><span data-i18n="guide6_t">Periyodik bakım →</span></a></div></div></section>
+<section class="seo-depth" aria-labelledby="models-title"><div class="container"><p class="label" data-i18n="models_lbl">Motor ve jeneratör uzmanlığı</p><h2 class="title" id="models-title" data-i18n="models_title">Sık karşılaştığımız ürün aileleri</h2><div class="model-grid"><a href="volvo-penta-d4-d6-ozel-servis.html" title="Volvo Penta D4 ve D6 Dizel Motor Özel Servis Hizmetleri"><article class="model-card"><h3 data-i18n="m1_t">Volvo Penta D4/D6 →</h3><p data-i18n="m1_d">D4 ve D6 motor ailelerinde periyodik bakım, arıza tespiti ve mekanik onarım.</p></article></a><a href="yanmar-4jh-6ly-ozel-servis.html" title="Yanmar 4JH ve 6LY Deniz Motoru Bakım ve Servisi"><article class="model-card"><h3 data-i18n="m2_t">Yanmar 4JH/6LY →</h3><p data-i18n="m2_d">4JH ve 6LY motor ailelerinde bakım, soğutma temizliği ve teknik kontrol.</p></article></a><a href="kohler-marin-jenerator-servisi.html" title="Kohler Marin Jeneratör Bakımı, Arıza Tespiti ve Onarımı"><article class="model-card"><h3 data-i18n="m3_t">Kohler Jeneratör →</h3><p data-i18n="m3_d">Marin jeneratörlerde arıza teşhisi, voltaj-frekans ayarı ve soğutma bakımı.</p></article></a><a href="cummins-onan-jenerator-servisi.html" title="Cummins Onan Marin Jeneratör Mekanik ve Elektrik Servisi"><article class="model-card"><h3 data-i18n="m4_t">Cummins Onan →</h3><p data-i18n="m4_d">Onan marin dizel jeneratörlerinde kontrol paneli teşhisi ve mekanik servis.</p></article></a><a href="man-marine-v8-v12-ozel-servis.html" title="MAN Marine V8 ve V12 Dizel Motor Özel Servisi"><article class="model-card"><h3 data-i18n="m5_t">MAN Marine V8/V12 →</h3><p data-i18n="m5_d">V8 ve V12 deniz motorlarında bakım, yakıt-soğutma kontrolü ve arıza tespiti.</p></article></a><a href="mtu-series-2000-ozel-servis.html" title="MTU Series 2000 Deniz Motoru Bakım ve Servisi"><article class="model-card"><h3 data-i18n="m6_t">MTU Series 2000 →</h3><p data-i18n="m6_d">Series 2000 deniz motorlarında servis ihtiyacının teknik değerlendirmesi.</p></article></a><a href="cat-marine-ozel-servis.html" title="CAT Marine Deniz Motoru Teşhis ve Servisi"><article class="model-card"><h3 data-i18n="m7_t">CAT Marine →</h3><p data-i18n="m7_d">CAT marin motorlarında bakım, teşhis ve uygun parça planlaması.</p></article></a><a href="kohler-onan-marin-jenerator-servisi.html" title="Kohler ve Onan Marin Jeneratör Yük Testi ve Onarımı"><article class="model-card"><h3 data-i18n="m8_t">Kohler & Onan Servisi →</h3><p data-i18n="m8_d">Marin jeneratör sistemlerinde bakım, yük testi ve elektriksel arıza tespiti.</p></article></a></div><p class="seo-note" data-i18n="models_note">Model kapsamı motor seri numarası ve teknik özelliklere göre teyit edilir. DM MARİN bağımsız özel servistir; adı geçen markaların yetkili servisi değildir.</p></div></section>
+<section class="seo-depth" aria-labelledby="locations-title"><div class="container"><p class="label" data-i18n="locs_lbl">Mobil servis bölgesi</p><h2 class="title" id="locations-title" data-i18n="locs_title">Türkiye geneli ve marinalara yerinde destek</h2><div class="location-grid"><a href="kalamis-volvo-penta-servis.html" title="Setur Kalamış Marina Volvo Penta Motor Servisi"><article class="location-card"><h3 data-i18n="loc1_t">Kalamış Volvo Penta →</h3><p data-i18n="loc1_d">Setur Kalamış ve Fenerbahçe marinalarında pontonda motor arıza ve periyodik bakım.</p></article></a><a href="tuzla-marin-jenerator-tamiri.html" title="Viaport Marina Tuzla Marin Jeneratör Tamir Servisi"><article class="location-card"><h3 data-i18n="loc2_t">Tuzla Jeneratör Tamiri →</h3><p data-i18n="loc2_d">Viaport Marina Tuzla ve tersaneler bölgesinde teknede marin jeneratör onarımı.</p></article></a><a href="pendik-marinturk-mobil-marin-servis.html" title="Pendik Marintürk Marina Tekne Motoru Mobil Servisi"><article class="location-card"><h3 data-i18n="loc3_t">Pendik Marintürk Servis →</h3><p data-i18n="loc3_d">Marintürk İstanbul City Port marinasında tekne başında mobil mekanik destek.</p></article></a><a href="atakoy-tekne-motoru-acil-servis.html" title="Ataköy Marina Tekne Motoru 7/24 Acil Mobil Servis"><article class="location-card"><h3 data-i18n="loc4_t">Ataköy Acil Motor Servis →</h3><p data-i18n="loc4_d">Ataköy Marina ve çevresinde beklenmeyen arızalar için 7/24 mobil müdahale hattı.</p></article></a><a href="kalamis-fenerbahce-marin-servis.html" title="Kalamış ve Fenerbahçe Marinaları Mobil Marin Servis"><article class="location-card"><h3 data-i18n="loc5_t">Kalamış & Anadolu Yakası →</h3><p data-i18n="loc5_d">Kalamış, Fenerbahçe ve Kadıköy rıhtımlarında planlı ve acil mobil servis.</p></article></a><a href="atakoy-west-istanbul-marina-servis.html" title="Ataköy Marina ve West İstanbul Marina Yerinde Servis"><article class="location-card"><h3 data-i18n="loc6_t">Ataköy & West İstanbul →</h3><p data-i18n="loc6_d">Ataköy Marina ile West İstanbul Marina (Beylikdüzü) teknelerine mobil destek.</p></article></a><a href="tuzla-pendik-marinturk-marin-servis.html" title="Tuzla ve Pendik Marintürk Bölgesi Marin Servis"><article class="location-card"><h3 data-i18n="loc7_t">Tuzla & Pendik Bölgesi →</h3><p data-i18n="loc7_d">Viaport Marina Tuzla, Pendik Marintürk ve çevre tersane bölgelerine teknik servis.</p></article></a></div><p class="seo-note" data-i18n="locs_note">Saha yönlendirmesi konum, arıza türü, ekip ve ulaşım uygunluğuna göre planlanır.</p></div></section>
+<section class="brands" aria-labelledby="service-pages-title"><div class="container"><p class="label" data-i18n="guide_lbl">Detaylı servis rehberi</p><h2 class="title" id="service-pages-title" data-i18n="guide_title">İhtiyacınıza uygun hizmeti inceleyin</h2><div class="brand-list"><a href="motor-mekanik-bakim.html" title="Tekne Motoru ve Mekanik Bakım Rehberi"><span data-i18n="guide1_t">Motor & mekanik bakım →</span></a><a href="marin-jenerator-servisi.html" title="Marin Jeneratör Arıza Tespiti ve Bakım Rehberi"><span data-i18n="guide2_t">Marin jeneratör servisi →</span></a><a href="acil-mobil-marin-servis.html" title="7/24 Acil Mobil Marin Müdahale Sayfası"><span data-i18n="guide3_t">7/24 mobil marin servis →</span></a><a href="marin-elektrik-elektronik.html" title="Marin Elektrik ve Elektronik Sistem Bakımı"><span data-i18n="guide4_t">Elektrik & elektronik →</span></a><a href="marin-yedek-parca.html" title="Orijinal ve OEM Uyumlu Marin Yedek Parça Temini"><span data-i18n="guide5_t">Marin yedek parça →</span></a><a href="tekne-periyodik-bakim.html" title="Tekne ve Motor Periyodik Bakım Kılavuzu"><span data-i18n="guide6_t">Periyodik bakım →</span></a></div></div></section>
 </main>
-<footer class="footer"><div class="container"><div class="footer-in"><a class="logo" href="#anasayfa"><img src="assets/dm-marin-logo-v2.webp" alt="DM MARİN" width="544" height="190"></a><nav><a href="motor-mekanik-bakim.html" data-i18n="ft_nav_engine">Motor & Mekanik</a><a href="marin-jenerator-servisi.html" data-i18n="ft_nav_genset">Marin Jeneratör</a><a href="acil-mobil-marin-servis.html" data-i18n="ft_nav_emergency">7/24 Acil Servis</a><a href="blog.html" style="color:var(--cyan);font-weight:700">Blog & Rehberler</a><a href="volvo-penta-d4-d6-ozel-servis.html" data-i18n="ft_nav_volvo">Volvo Penta Servis</a><a href="yanmar-4jh-6ly-ozel-servis.html" data-i18n="ft_nav_yanmar">Yanmar Servis</a><a href="kalamis-fenerbahce-marin-servis.html" data-i18n="ft_nav_kalamis">Kalamış & Fenerbahçe</a><a href="tuzla-marin-jenerator-tamiri.html" data-i18n="ft_nav_tuzla">Tuzla Marina</a><a href="#randevu" data-i18n="nav_contact">İletişim</a></nav><div class="footer-address" id="footer-region">Tüm Türkiye & Marmara<br>08:00–18:00 · Acil servis hattı 7/24<br><a href="mailto:dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a></div></div><div class="copyright"><span data-i18n="ft_copy">© 2026 DM MARİN. Tüm hakları saklıdır.</span><span data-i18n="ft_badge">Bağımsız çok markalı özel marin servis.</span></div></div></footer>
-<div class="mobile-bar"><a class="mobile-call" href="tel:+905437240992" data-i18n="mob_call">☎ Hemen Ara</a><a class="mobile-wa" href="https://wa.me/905437240992?text=Merhaba%20DM%20MAR%C4%B0N%2C%20servis%20talebi%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a></div>
+<footer class="footer"><div class="container"><div class="footer-in"><a class="logo" href="#anasayfa" title="DM MARİN Mobil Marin Servis Ana Sayfa" aria-label="DM MARİN Ana Sayfa"><img src="assets/dm-marin-logo-v2.webp" alt="DM MARİN Mobil Marin Servis" width="544" height="190"></a><nav><a href="motor-mekanik-bakim.html" title="Motor ve Mekanik Sistem Bakım Hizmetleri" data-i18n="ft_nav_engine">Motor & Mekanik</a><a href="marin-jenerator-servisi.html" title="Marin Jeneratör Bakım ve Arıza Tespiti" data-i18n="ft_nav_genset">Marin Jeneratör</a><a href="acil-mobil-marin-servis.html" title="7/24 Acil Mobil Marin Servis Hattı" data-i18n="ft_nav_emergency">7/24 Acil Servis</a><a href="blog.html" title="DM MARİN Teknik Makaleler ve Tekne Bakım Rehberleri" style="color:var(--cyan);font-weight:700">Blog & Rehberler</a><a href="volvo-penta-d4-d6-ozel-servis.html" title="Volvo Penta D4 D6 Dizel Motor Servis Sayfası" data-i18n="ft_nav_volvo">Volvo Penta Servis</a><a href="yanmar-4jh-6ly-ozel-servis.html" title="Yanmar 4JH 6LY Deniz Motoru Servis Sayfası" data-i18n="ft_nav_yanmar">Yanmar Servis</a><a href="kalamis-fenerbahce-marin-servis.html" title="Kalamış ve Fenerbahçe Marinaları Mobil Servis Sayfası" data-i18n="ft_nav_kalamis">Kalamış & Fenerbahçe</a><a href="tuzla-marin-jenerator-tamiri.html" title="Tuzla Viaport Marina Jeneratör Servis Sayfası" data-i18n="ft_nav_tuzla">Tuzla Marina</a><a href="#randevu" title="DM MARİN Servis Randevusu ve İletişim Formu" data-i18n="nav_contact">İletişim</a></nav><div class="footer-address" id="footer-region">Tüm Türkiye & Marmara<br>08:00–18:00 · Acil servis hattı 7/24<br><!--email_off--><a href="mailto:dmmarin46@gmail.com" title="DM MARİN E-posta: dmmarin46@gmail.com" aria-label="E-posta gönder: dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a><!--/email_off--></div></div><div class="copyright"><span data-i18n="ft_copy">© 2026 DM MARİN. Tüm hakları saklıdır.</span><span data-i18n="ft_badge">Bağımsız çok markalı özel marin servis.</span></div></div></footer>
+<div class="mobile-bar"><a class="mobile-call" href="tel:+905437240992" title="DM MARİN 7/24 Telefon Hattını Ara: +90 543 724 09 92" aria-label="Telefonla hemen ara: +90 543 724 09 92" data-i18n="mob_call">☎ Hemen Ara</a><a class="mobile-wa" href="https://wa.me/905437240992?text=Merhaba%20DM%20MAR%C4%B0N%2C%20servis%20talebi%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener" title="DM MARİN WhatsApp Destek Hattı" aria-label="WhatsApp üzerinden hemen yaz">WhatsApp</a></div>
 <script>
 const header = document.querySelector('.header'), menu = document.querySelector('.menu'), nav = document.querySelector('.nav');
 addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40), { passive: true });
@@ -661,7 +661,7 @@ const pageTranslations = {
     ft_copy: '© 2026 DM MARİN. Tüm hakları saklıdır.',
     ft_badge: 'Bağımsız çok markalı özel marin servis.',
     mob_call: '☎ Hemen Ara',
-    footer_address_html: 'Tüm Türkiye & Marmara<br>08:00–18:00 · Acil servis hattı 7/24<br><a href="mailto:dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a>'
+    footer_address_html: 'Tüm Türkiye & Marmara<br>08:00–18:00 · Acil servis hattı 7/24<br><!--email_off--><a href="mailto:dmmarin46@gmail.com" title="DM MARİN E-posta: dmmarin46@gmail.com" aria-label="E-posta gönder: dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a><!--/email_off-->'
   },
   en: {
     page_title: 'Mobile Marine Service | Yacht Engine & Generator | All Turkey | DM MARIN',
@@ -840,7 +840,7 @@ const pageTranslations = {
     ft_copy: '© 2026 DM MARIN. All rights reserved.',
     ft_badge: 'Independent multi-brand marine technical service.',
     mob_call: '☎ Call Now',
-    footer_address_html: 'All Turkey & Marmara<br>08:00–18:00 · 24/7 Emergency Line<br><a href="mailto:dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a>'
+    footer_address_html: 'All Turkey & Marmara<br>08:00–18:00 · 24/7 Emergency Line<br><!--email_off--><a href="mailto:dmmarin46@gmail.com" title="DM MARİN E-posta: dmmarin46@gmail.com" aria-label="E-posta gönder: dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a><!--/email_off-->'
   }
 };
 
@@ -1115,7 +1115,7 @@ if (serviceForm) {
         const el2 = document.getElementById('contact-region');
         if (el2 && currentLang === 'tr') el2.textContent = sc.region;
         const el3 = document.getElementById('footer-region');
-        if (el3) el3.innerHTML = sc.region + '<br>08:00–18:00 · Acil servis hattı 7/24<br><a href="mailto:dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a>';
+        if (el3) el3.innerHTML = sc.region + '<br>08:00–18:00 · Acil servis hattı 7/24<br><!--email_off--><a href="mailto:dmmarin46@gmail.com" title="DM MARİN E-posta: dmmarin46@gmail.com" aria-label="E-posta gönder: dmmarin46@gmail.com" style="color:var(--cyan);text-decoration:underline">dmmarin46@gmail.com</a><!--/email_off-->';
       }
       if (sc.hours) {
         const elH = document.getElementById('fact-hours');

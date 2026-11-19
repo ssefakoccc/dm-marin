@@ -1419,8 +1419,8 @@ table.erp-table tbody tr:hover { background: #f8fbfc; }
     </nav>
 
     <div class="sidebar-foot">
-      <a href="admin.html">🌐 Site & SEO Yönetimi</a>
-      <a href="index.html" target="_blank">⚓ DM Marin Ana Sayfa</a>
+      <a href="admin.html" title="DM MARİN Yönetici Paneli">🌐 Site & SEO Yönetimi</a>
+      <a href="index.html" target="_blank" title="DM MARİN Mobil Marin Servis Ana Sayfa">⚓ DM Marin Ana Sayfa</a>
       <button type="button" class="btn danger sm" style="width:100%;margin-top:6px;font-weight:700;justify-content:center" onclick="logoutERP()">🚪 Çıkış Yap</button>
     </div>
   </aside>
@@ -5739,7 +5739,7 @@ function openBoatLogbook(custId) {
                 ${s.laborCost ? `<span style="color:#0284c7;font-size:11.5px;font-weight:700">⚙️ Mobil Teknik Servis İşçiliği Dahil</span>` : ''}
                 ${(s.photos && s.photos.length > 0) ? `
                   <div style="display:flex;gap:4px;margin-top:6px">
-                    ${s.photos.map(p => `<img src="${p}" style="width:40px;height:40px;border-radius:4px;object-fit:cover;border:1px solid #cbd5e1;cursor:pointer" onclick="window.open('${p}','_blank')">`).join('')}
+                    ${s.photos.map(p => `<img src="${p}" alt="Yedek Parça Görseli" style="width:40px;height:40px;border-radius:4px;object-fit:cover;border:1px solid #cbd5e1;cursor:pointer" onclick="window.open('${p}','_blank')">`).join('')}
                   </div>
                 ` : ''}
               </td>
@@ -6203,7 +6203,7 @@ function viewPrintableInvoice(saleId) {
       <div style="margin: 12px 0; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
         <b style="font-size:11px; color:#475569; text-transform:uppercase; display:block; margin-bottom:6px">📸 Saha Servis & Değişen Parça Fotoğrafları:</b>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
-          ${sale.photos.map(p => `<img src="${p}" style="width:75px; height:75px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1">`).join('')}
+          ${sale.photos.map(p => `<img src="${p}" alt="Yedek Parça Görseli" style="width:75px; height:75px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1">`).join('')}
         </div>
       </div>
     ` : ''}
@@ -6333,7 +6333,7 @@ function renderSalePhotoThumbnails() {
 
   preview.innerHTML = currentSalePhotos.map((p, idx) => `
     <div style="position:relative;display:inline-block">
-      <img src="${p}" style="width:65px;height:65px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1">
+      <img src="${p}" alt="Yedek Parça Görseli" style="width:65px;height:65px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1">
       <button type="button" onclick="removeSalePhoto(${idx})" style="position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;line-height:1;cursor:pointer">&times;</button>
     </div>
   `).join('');
