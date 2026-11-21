@@ -957,13 +957,221 @@ table.erp-table tbody tr:hover { background: #f8fbfc; }
   .pos-container { grid-template-columns: 1fr; height: auto; }
   .widget-grid-2 { grid-template-columns: 1fr; }
 }
+
+/* 📱 ADVANCED MOBILE & TABLET RESPONSIVENESS (< 768px) */
 @media (max-width: 768px) {
-  .sidebar { display: none !important; }
-  .mobile-bottom-bar { display: grid !important; }
-  .content-area { padding-bottom: 68px !important; }
-  .top-bar { padding: 8px 12px; }
-  .quick-stats-top { display: none !important; }
-  .company-name-tag span { font-size: 11px; }
+  .app-container {
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  /* OFF-CANVAS SLIDE-IN SIDEBAR DRAWER */
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 285px !important;
+    max-width: 85vw !important;
+    z-index: 250 !important;
+    transform: translateX(-100%) !important;
+    display: flex !important;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.65) !important;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  .sidebar.open {
+    transform: translateX(0) !important;
+  }
+  
+  /* Backdrop overlay */
+  .erp-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 21, 35, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 240;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .erp-sidebar-backdrop.open {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* Topbar Hamburger & Controls */
+  .mob-hamburger-btn {
+    display: inline-flex !important;
+  }
+  .top-bar {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+  }
+  .top-bar-left {
+    gap: 8px !important;
+    flex: 1;
+    min-width: 0;
+  }
+  .top-bar-right {
+    gap: 6px !important;
+  }
+  .fx-rates-bar {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    border-radius: 12px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 190px !important;
+  }
+  .company-name-tag {
+    display: none !important;
+  }
+  
+  /* View container & scrolling */
+  .view-container {
+    padding: 12px 10px calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .content-area {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .mobile-bottom-bar {
+    display: grid !important;
+    height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 4px)) !important;
+  }
+  
+  /* Tables & Horizontal Touch Scrolling */
+  .table-card {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+    border-radius: 10px !important;
+  }
+  .erp-table, .data-table, .report-table {
+    width: 100% !important;
+    min-width: 650px !important;
+  }
+  
+  /* Toolbar Card (Filter / Search / Action buttons) */
+  .toolbar-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  .toolbar-card > * {
+    width: 100% !important;
+  }
+  .toolbar-card input, .toolbar-card select, .toolbar-card button {
+    height: 42px !important;
+    font-size: 13.5px !important;
+  }
+  
+  /* Stats Cards Grid */
+  .stock-stats-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .stock-stat-card {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+  .stock-stat-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 18px !important;
+  }
+  .stock-stat-val {
+    font-size: 15px !important;
+  }
+  .stock-stat-lbl {
+    font-size: 10.5px !important;
+  }
+  
+  /* POS Responsive Layout */
+  .pos-container {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    gap: 12px !important;
+  }
+  .pos-items-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    padding: 8px !important;
+  }
+  .pos-item-card {
+    padding: 10px !important;
+  }
+  .pos-item-name {
+    font-size: 12px !important;
+  }
+  .pos-item-price {
+    font-size: 13.5px !important;
+  }
+  .pos-top-search {
+    padding: 10px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+  .pos-barcode-input {
+    height: 40px !important;
+    font-size: 13.5px !important;
+    padding: 0 10px !important;
+  }
+  .pos-quick-tender-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  /* Modals as Touch-friendly Bottom Sheets */
+  .modal-overlay {
+    padding: 8px !important;
+    align-items: flex-end !important;
+  }
+  .modal-box {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 90vh !important;
+    border-radius: 18px 18px 0 0 !important;
+    padding: 14px !important;
+  }
+  .modal-head {
+    padding: 12px 14px !important;
+  }
+  .modal-body {
+    padding: 14px !important;
+  }
+  .modal-foot {
+    padding: 10px 14px !important;
+    flex-direction: column-reverse !important;
+    gap: 6px !important;
+  }
+  .modal-foot button, .modal-foot a {
+    width: 100% !important;
+    height: 44px !important;
+    justify-content: center !important;
+  }
+  .form-grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .stock-stats-strip {
+    grid-template-columns: 1fr !important;
+  }
+  .top-bar-right button:not(.primary) {
+    display: none !important;
+  }
+  .pos-items-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* 📱 MOBILE BOTTOM BAR */
@@ -998,6 +1206,20 @@ table.erp-table tbody tr:hover { background: #f8fbfc; }
 }
 .mob-nav-btn .icon { font-size: 18px; line-height: 1; }
 .mob-nav-btn.active { color: #0284c7; background: rgba(2,132,199,0.12); }
+.mob-hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 18px;
+  color: var(--navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
 
 /* ⚡ REALTIME LIVE BADGE */
 .realtime-badge {
@@ -1357,8 +1579,11 @@ table.erp-table tbody tr:hover { background: #f8fbfc; }
 
 <div class="app-container">
 
+  <!-- 📱 MOBILE SIDEBAR BACKDROP OVERLAY -->
+  <div class="erp-sidebar-backdrop" id="erp-sidebar-backdrop" onclick="toggleErpSidebar(false)"></div>
+
   <!-- SIDEBAR (BIZIMHESAP NAVIGATION) -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="erp-sidebar">
     <div class="sidebar-head">
       <img src="assets/dm-marin-logo.webp" alt="DM MARİN" class="sidebar-logo">
       <div class="sidebar-title">
@@ -1431,6 +1656,9 @@ table.erp-table tbody tr:hover { background: #f8fbfc; }
     <!-- TOP BAR -->
     <header class="top-bar">
       <div class="top-bar-left">
+        <!-- 📱 Mobile Hamburger Button -->
+        <button type="button" class="mob-hamburger-btn" id="mob-erp-hamburger" onclick="toggleErpSidebar()" aria-label="ERP Menüsünü Aç" title="ERP Menüsü">☰</button>
+
         <!-- CANLI DÖVİZ KURLARI (TCMB / SERBEST PİYASA) -->
         <div class="fx-rates-bar" id="fx-rates-bar" onclick="openFxModal()" title="TCMB Kurları - Düzenlemek için tıklayınız" style="display:flex;align-items:center;gap:8px;background:#f8fafc;padding:5px 12px;border-radius:20px;border:1px solid var(--line);font-size:12px;cursor:pointer">
           <span style="font-weight:800;color:#0284c7">💱 Kurlar:</span>
@@ -3369,10 +3597,16 @@ table.erp-table tbody tr:hover { background: #f8fbfc; }
     <span class="icon">🛒</span>
     <span>Satışlar</span>
   </button>
-  <button type="button" class="mob-nav-btn" id="mob-nav-expenses" onclick="switchNav('expenses')">
-    <span class="icon">💸</span>
-    <span>Masraflar</span>
+  <button type="button" class="mob-nav-btn" id="mob-nav-more" onclick="toggleErpSidebar()" title="Tüm ERP Modülleri">
+    <span class="icon">☰</span>
+    <span>Tüm Menü</span>
   </button>
+</div>
+
+<!-- 🛒 MOBİL POS YÜZEN SEPET BUTONU -->
+<div id="pos-mob-cart-float" class="pos-mob-cart-float" onclick="document.querySelector('.pos-cart-panel')?.scrollIntoView({behavior:'smooth'})" style="display:none">
+  <span>🛒 Sepeti Gör (<span id="mob-cart-badge">0</span> Ürün)</span>
+  <span style="font-weight:900" id="mob-cart-total-badge">₺0</span>
 </div>
 
 <!-- FLASH MESSAGE -->
@@ -4242,7 +4476,24 @@ async function syncCloud() {
   }
 }
 
+function toggleErpSidebar(forceState) {
+  const sidebar = document.getElementById('erp-sidebar');
+  const backdrop = document.getElementById('erp-sidebar-backdrop');
+  if (!sidebar) return;
+  const shouldOpen = (forceState !== undefined) ? !!forceState : !sidebar.classList.contains('open');
+  if (shouldOpen) {
+    sidebar.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  } else {
+    sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
 function switchNav(navId) {
+  toggleErpSidebar(false);
   currentNav = navId;
   document.querySelectorAll(".sidebar-nav .nav-item").forEach(item => {
     item.classList.toggle("active", item.getAttribute("onclick")?.includes(navId));
@@ -4250,6 +4501,11 @@ function switchNav(navId) {
   document.querySelectorAll(".mob-nav-btn").forEach(btn => {
     btn.classList.toggle("active", btn.id === `mob-nav-${navId}`);
   });
+
+  const mobCart = document.getElementById('pos-mob-cart-float');
+  if (mobCart) {
+    mobCart.style.display = (navId === 'pos' && posCart.length > 0 && window.innerWidth <= 768) ? 'flex' : 'none';
+  }
 
   const views = ['dashboard', 'pos', 'products', 'count', 'customers', 'suppliers', 'sales', 'proposals', 'purchases', 'expenses', 'reports', 'settings'];
   views.forEach(v => {
@@ -4693,11 +4949,16 @@ function renderPosCart() {
   const container = document.getElementById("pos-cart-items-container");
   if (!container) return;
 
+  const mobCart = document.getElementById("pos-mob-cart-float");
+  const mobBadge = document.getElementById("mob-cart-badge");
+  const mobTotalBadge = document.getElementById("mob-cart-total-badge");
+
   if (posCart.length === 0) {
     container.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:40px 10px;font-size:13px">Sepetiniz boş.<br>Sol taraftan ürün seçin veya barkod/OEM kodu yazarak aratın.</div>`;
     document.getElementById("pos-subtotal").textContent = "₺ 0,00";
     document.getElementById("pos-vat-included").textContent = "₺ 0,00";
     document.getElementById("pos-grand-total").textContent = "₺ 0,00";
+    if (mobCart) mobCart.style.display = 'none';
     return;
   }
 
@@ -4734,6 +4995,12 @@ function renderPosCart() {
   document.getElementById("pos-subtotal").textContent = `₺ ${subtotal.toLocaleString('tr-TR', {minimumFractionDigits:2})}`;
   document.getElementById("pos-vat-included").textContent = `₺ ${vat.toLocaleString('tr-TR', {minimumFractionDigits:2})}`;
   document.getElementById("pos-grand-total").textContent = `₺ ${grandTotal.toLocaleString('tr-TR', {minimumFractionDigits:2})}`;
+
+  if (mobBadge) mobBadge.textContent = posCart.reduce((acc, i) => acc + (i.qty || 1), 0);
+  if (mobTotalBadge) mobTotalBadge.textContent = `₺ ${grandTotal.toLocaleString('tr-TR', {minimumFractionDigits:2})}`;
+  if (mobCart && currentNav === 'pos' && window.innerWidth <= 768) {
+    mobCart.style.display = 'flex';
+  }
 }
 
 function completePosSale(payMethod) {

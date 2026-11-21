@@ -232,9 +232,12 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(25,199,223,.16);b
 .mob-icon{font-size:16px}
 .mob-badge{position:absolute;top:2px;right:16%;background:#ef4444;color:#fff;font-size:9px;font-weight:850;padding:1px 4px;border-radius:999px;line-height:1}
 
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(7,27,43,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:45;opacity:0;transition:opacity .25s ease;pointer-events:none}
+.sidebar-backdrop.open{display:block;opacity:1;pointer-events:auto}
+
 @media(max-width:1000px){
   .app{grid-template-columns:1fr}
-  .sidebar{position:fixed;inset:0 auto 0 0;z-index:50;width:260px;transform:translateX(-100%);transition:.25s}
+  .sidebar{position:fixed;inset:0 auto 0 0;z-index:50;width:260px;transform:translateX(-100%);transition:.25s;box-shadow:0 0 40px rgba(0,0,0,.35)}
   .sidebar.open{transform:none}
   .mobile-menu{display:inline-flex}
   .cards{grid-template-columns:1fr 1fr}
@@ -244,7 +247,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(25,199,223,.16);b
   .quick-tabs-container{width:calc(100% - 32px)}
 }
 @media(max-width:768px){
-  .mobile-bottom-bar{display:grid}
+  .mobile-bottom-bar{display:grid;padding-bottom:env(safe-area-inset-bottom, 0px)}
   .content{padding-bottom:80px !important}
 }
 @media(max-width:640px){
@@ -266,6 +269,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(25,199,223,.16);b
   .service-row .switch{grid-column:2}
   .brand-edit-row{grid-template-columns:1fr auto}
   .brand-tools{flex-direction:column}
+  .modal-box{padding:18px 14px;border-radius:14px;width:min(95vw,640px)}
+  .modal-detail-row{grid-template-columns:105px 1fr;font-size:13px}
+  .seo-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .seo-table{min-width:620px}
+  .report-paper{padding:16px 12px;border-radius:10px}
+  .quick-tabs-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .quick-tabs-container{min-width:max-content}
 }
 @media print {
   @page { margin: 8mm 8mm 8mm 8mm; size: A4 portrait; }
@@ -321,6 +331,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   <a href="index.html" target="_blank" rel="noopener" title="DM MARİN Mobil Marin Servis Ana Sayfa">Canlı siteyi aç →</a>
 </div>
 </aside>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleAdminSidebar(false)"></div>
 
 <main class="main">
 <header class="topbar">
@@ -4405,6 +4417,20 @@ function updateInboxBadges() {
   }
 }
 
+function toggleAdminSidebar(force) {
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const isOpen = (force !== undefined) ? !!force : !sidebar.classList.contains('open');
+  if (isOpen) {
+    sidebar.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  } else {
+    sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
 function showView(id) {
   if (!labels[id]) id = 'dashboard';
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
@@ -4412,7 +4438,7 @@ function showView(id) {
   document.querySelectorAll('.qtab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
   document.querySelectorAll('.mob-tab').forEach(b => b.classList.toggle('active', b.dataset.view === id));
   title.textContent = labels[id] || 'Yönetim Paneli';
-  sidebar.classList.remove('open');
+  toggleAdminSidebar(false);
   history.replaceState(null, '', '#' + id);
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (id === 'dashboard') {
@@ -4433,8 +4459,8 @@ function showView(id) {
 
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); showView(b.dataset.jump); }));
-document.querySelector('#menu')?.addEventListener('click', () => sidebar.classList.toggle('open'));
-document.querySelector('#mob-menu-btn')?.addEventListener('click', () => sidebar.classList.toggle('open'));
+document.querySelector('#menu')?.addEventListener('click', () => toggleAdminSidebar());
+document.querySelector('#mob-menu-btn')?.addEventListener('click', () => toggleAdminSidebar());
 
 // Keyboard Hotkeys (Alt + 1..8 for instant navigation)
 window.addEventListener('keydown', (e) => {
