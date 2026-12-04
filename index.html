@@ -69,7 +69,7 @@
 .scroll-top-btn {
   position: fixed;
   right: 24px;
-  bottom: 84px;
+  bottom: 24px;
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -112,24 +112,6 @@
 }
 
 </style>
-<!-- Vercel Web Analytics - Deferred for 98+ PageSpeed -->
-<script>
-window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-(function(){
-  function loadVa(){
-    if (window._vaLoaded) return;
-    window._vaLoaded = true;
-    var s = document.createElement('script');
-    s.src = '/_vercel/insights/script.js';
-    s.defer = true;
-    document.head.appendChild(s);
-  }
-  ['touchstart', 'scroll', 'mousemove', 'mousedown', 'click', 'keydown'].forEach(function(e){
-    window.addEventListener(e, loadVa, { once: true, passive: true });
-  });
-  setTimeout(loadVa, 4500);
-})();
-</script>
 </head>
 <body>
 <a class="skip" href="#icerik" title="Doğrudan ana içeriğe atla" data-i18n="skip_link">İçeriğe geç</a>
@@ -1140,6 +1122,8 @@ if (serviceForm) {
         if (ce) ce.textContent = sc.email;
         document.querySelectorAll('a[href^="mailto:"]').forEach(a => {
           a.href = 'mailto:' + sc.email;
+          a.setAttribute('aria-label', 'E-posta gönder: ' + sc.email);
+          a.setAttribute('title', 'DM MARİN E-posta: ' + sc.email);
           if (a.textContent.includes('@')) a.textContent = sc.email;
         });
       }
