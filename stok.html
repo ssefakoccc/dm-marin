@@ -3686,10 +3686,10 @@ let accountsState = [
 // MULTI-USER PERSONNEL & STAFF MANAGEMENT
 // ----------------------------------------------------
 let staffState = [
-  { id: "st-1", name: "Ahmet Usta", username: "ahmet", pin: "1998", role: "Baş Teknisyen / Mobil Servis", phone: "0543 724 09 92", active: true },
-  { id: "st-2", name: "Mehmet K.", username: "mehmet", pin: "1998", role: "Depo & Mal Kabul Sorumlusu", phone: "0532 111 22 33", active: true },
-  { id: "st-3", name: "Can D.", username: "can", pin: "1998", role: "Saha Servis Teknisyeni", phone: "0541 222 33 44", active: true },
-  { id: "st-4", name: "Yönetici (Admin)", username: "admin", pin: "1998", role: "Sistem Yöneticisi", phone: "", active: true }
+  { id: "st-1", name: "Ahmet Usta", username: "ahmet", pin: "", role: "Baş Teknisyen / Mobil Servis", phone: "0543 724 09 92", active: true },
+  { id: "st-2", name: "Mehmet K.", username: "mehmet", pin: "", role: "Depo & Mal Kabul Sorumlusu", phone: "0532 111 22 33", active: true },
+  { id: "st-3", name: "Can D.", username: "can", pin: "", role: "Saha Servis Teknisyeni", phone: "0541 222 33 44", active: true },
+  { id: "st-4", name: "Yönetici (Admin)", username: "admin", pin: "", role: "Sistem Yöneticisi", phone: "", active: true }
 ];
 
 let activeOperator = localStorage.getItem("dm_active_operator") || "Ahmet Usta (Baş Teknisyen)";
@@ -8134,7 +8134,7 @@ function getValidPins() {
       if (pins.length > 0) return pins;
     }
   } catch(e) {}
-  return ['1998', 'dm1998', 'marin2026'];
+  return [];
 }
 
 function populateLoginUserSelect() {

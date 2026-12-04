@@ -39,12 +39,6 @@ function isMasterSecretOrPin(token) {
   const adminPin = process.env.ADMIN_PIN || process.env.ADMIN_MASTER_PIN;
   if (adminPin && timingSafeEqual(token, adminPin)) return true;
 
-  // 3. Built-in emergency master PINs
-  const builtInPins = ['1998', 'dm1998', 'marin2026', 'admin'];
-  for (const pin of builtInPins) {
-    if (timingSafeEqual(token, pin)) return true;
-  }
-
   return false;
 }
 

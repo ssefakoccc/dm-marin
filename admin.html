@@ -2593,9 +2593,6 @@ async function getValidAdminToken() {
       if (parsed.access_token) return parsed.access_token;
     }
   } catch(e) {}
-  if (sessionStorage.getItem('dm_admin_session') || localStorage.getItem('dm_admin_session')) {
-    return '1998';
-  }
   return '';
 }
 
@@ -3663,35 +3660,10 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
     } catch (err) {}
   }
 
-  // 2. Master Secret or Master PIN check
-  let savedAdminPin = '1998';
-  try {
-    const erp = JSON.parse(localStorage.getItem('dm_erp_settings') || '{}');
-    if (erp.adminPin) savedAdminPin = erp.adminPin;
-  } catch(e) {}
-
-  const validMasterPins = ['1998', 'dm1998', 'marin2026', 'admin', savedAdminPin];
-  const isMasterPin = validMasterPins.includes(password);
-
-  if (isMasterPin) {
-    const localSession = {
-      access_token: password,
-      user: { email: email || 'admin@dmmarin.com', role: 'admin' }
-    };
-    sessionStorage.setItem('dm_admin_session', JSON.stringify(localSession));
-    localStorage.setItem('dm_admin_session', JSON.stringify(localSession));
-    closeLoginOverlay();
-    flash('✓ Hoş geldiniz! Yönetici girişi başarılı.');
-    handleAuthSuccess(localSession);
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Giriş Yap →';
-    return;
-  }
-
   fb.style.display = 'block';
   fb.style.background = '#fef2f2';
   fb.style.color = '#991b1b';
-  fb.textContent = 'Hatalı e-posta veya şifre/PIN kodu! Lütfen bilgilerinizi kontrol ediniz.';
+  fb.textContent = 'Hatalı e-posta veya şifre! Lütfen Supabase yönetici hesabınızla giriş yapınız.';
 
   submitBtn.disabled = false;
   submitBtn.textContent = 'Giriş Yap →';
