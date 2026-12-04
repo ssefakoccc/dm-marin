@@ -6043,7 +6043,7 @@ function sendWhatsAppLogbookReview() {
 
   const partsList = lastSale ? (lastSale.items || []).map(i => `• ${i.name} (x${i.qty})`).join('%0A') : '• Periyodik Sezonluk Bakım & Kontroller';
 
-  const ratingUrl = `https://dmmarin.com/puanla.html?boat=${encodeURIComponent(c.boatName)}&ref=${encodeURIComponent(refNo)}`;
+  const ratingUrl = `https://dmmarin.com/puanla?boat=${encodeURIComponent(c.boatName)}&ref=${encodeURIComponent(refNo)}`;
 
   const msg = `Sayın ${encodeURIComponent(c.name)},%0A%0ADM MARİN Mobil Teknik Servis ekibi olarak *${encodeURIComponent(c.boatName)}* teknenizin servis ve bakım işlemlerini *${encodeURIComponent(techName)}* tarafından başarıyla tamamladık. ⚓%0A%0A📋 *Yapılan İşlemler & Değişen Parçalar:*%0A${partsList}%0A%0A⭐ *Hizmet Kalitemizi Değerlendirin:*%0AServis deneyiminizi 1 dakikada puanlamak için lütfen tıklayınız:%0A${encodeURIComponent(ratingUrl)}%0A%0A_Puanınız 4 veya 5 yıldız olduğunda doğrudan Google Haritalar profilimize yönlendirileceksiniz._%0A%0Aİyi seyirler dileriz!%0ADM MARİN | ☎ +90 543 724 09 92`;
 
@@ -6626,7 +6626,7 @@ function openBoatQRCodeModal() {
   const qrCanvas = document.getElementById("boat-qr-code-canvas");
   qrCanvas.innerHTML = "";
 
-  const passportUrl = `https://dmmarin.com/karne.html?c=${c.id}`;
+  const passportUrl = `https://dmmarin.com/karne?c=${c.id}`;
 
   if (typeof QRCode !== 'undefined') {
     currentQRCodeObj = new QRCode(qrCanvas, {
@@ -6648,7 +6648,7 @@ function openBoatQRCodeModal() {
 function shareBoatQRWhatsApp() {
   if (!currentLogbookCust) return;
   const c = currentLogbookCust;
-  const passportUrl = `https://dmmarin.com/karne.html?c=${c.id}`;
+  const passportUrl = `https://dmmarin.com/karne?c=${c.id}`;
   let cleanPhone = (c.phone || '').replace(/\D/g, '');
   if (cleanPhone.startsWith('0')) cleanPhone = '9' + cleanPhone;
   else if (cleanPhone.length === 10) cleanPhone = '90' + cleanPhone;
@@ -6732,7 +6732,7 @@ ${itemsText}
 💳 *Ödeme:* ${sale.payType || 'Nakit'} (${payStatusStr})
 
 ${(sale.photos && sale.photos.length > 0) ? `📷 *Saha Fotoğrafları:* ${sale.photos.length} Adet Servis Görseli Makbuza Eklenmiştir.
-` : ''}📋 *Dijital Tekne Karnesi:* https://dmmarin.com/karne.html?c=${sale.customerId || ''}
+` : ''}📋 *Dijital Tekne Karnesi:* https://dmmarin.com/karne?c=${sale.customerId || ''}
 
 Marin motor revizyonu, periyodik bakım ve yedek parça siparişlerinizde bizi tercih ettiğiniz için teşekkür ederiz.
 📞 Tel: 0543 724 09 92

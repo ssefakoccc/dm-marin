@@ -497,7 +497,7 @@ async function loadVesselPassport() {
 
   // Setup WhatsApp direct service request button
   const reqBtn = document.getElementById('btn-request-service');
-  const waText = `Merhaba DM Marin Mobil Servis,\n\n*${boatName}* (${boatModel}) teknemiz için ${marina} adresinde servis / bakım randevusu talep ediyorum.\n\nDijital Pasaport Referansı: https://dmmarin.com/karne.html?c=${customer.id || ''}`;
+  const waText = `Merhaba DM Marin Mobil Servis,\n\n*${boatName}* (${boatModel}) teknemiz için ${marina} adresinde servis / bakım randevusu talep ediyorum.\n\nDijital Pasaport Referansı: https://dmmarin.com/karne?c=${customer.id || ''}`;
   reqBtn.href = `https://wa.me/905437240992?text=${encodeURIComponent(waText)}`;
   reqBtn.target = '_blank';
 }
