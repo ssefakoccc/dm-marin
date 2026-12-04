@@ -12,15 +12,31 @@ import adminErpProductsHandler from '../../api/admin/erp/products.js';
 import adminErpSalesHandler from '../../api/admin/erp/sales.js';
 import adminErpCustomersHandler from '../../api/admin/erp/customers.js';
 
+function getAllowedOrigin(request) {
+  const origin = request.headers.get('Origin') || '';
+  if (!origin) return 'https://dmmarin.com';
+  if (
+    origin === 'https://dmmarin.com' ||
+    origin === 'https://www.dmmarin.com' ||
+    /^https:\/\/[a-z0-9-]+\.dm-marin\.pages\.dev$/i.test(origin) ||
+    /^http:\/\/localhost(:\d+)?$/i.test(origin)
+  ) {
+    return origin;
+  }
+  return 'https://dmmarin.com';
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
+  const allowedOrigin = getAllowedOrigin(request);
 
   // Handle CORS Preflight for any API request
   if (request.method === 'OPTIONS') {
     return new Response(null, {
       status: 204,
       headers: {
-        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Origin': allowedOrigin,
+        'Vary': 'Origin',
         'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
         'Access-Control-Max-Age': '86400'
@@ -154,7 +170,8 @@ export async function onRequest(context) {
 
   let statusCode = 200;
   const resHeaders = new Headers();
-  resHeaders.set('Access-Control-Allow-Origin', '*');
+  resHeaders.set('Access-Control-Allow-Origin', allowedOrigin);
+  resHeaders.set('Vary', 'Origin');
 
   return new Promise(async (resolve) => {
     let resolved = false;

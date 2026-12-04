@@ -4,6 +4,8 @@ const { verifyAdmin } = require('./_lib/auth');
 
 const PUBLIC_SETTINGS_WHITELIST = [
   'site_info',
+  'site_content',
+  'services',
   'brands',
   'pages_seo',
   'business_hours',
@@ -64,7 +66,7 @@ module.exports = async (req, res) => {
 
       const settingsMap = {};
       (data || []).forEach(item => {
-        if (PUBLIC_SETTINGS_WHITELIST.includes(item.key) || (!item.key.includes('notification') && !item.key.includes('secret') && !item.key.includes('key') && !item.key.includes('token') && !item.key.includes('admin') && !item.key.includes('inventory'))) {
+        if (PUBLIC_SETTINGS_WHITELIST.includes(item.key)) {
           settingsMap[item.key] = item.value;
         }
       });
